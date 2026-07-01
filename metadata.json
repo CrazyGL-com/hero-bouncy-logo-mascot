@@ -1,0 +1,300 @@
+{
+  "name": "Bouncy Logo Mascot",
+  "slug": "bouncy-logo-mascot",
+  "version": 1,
+  "description": "The uploaded logo becomes a soft mascot-like 3D toy that drops in with snappy spring physics, reacts to the cursor like a squashy character, and pops into a colorful confetti burst when clicked \u2014 then drops in again.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "logo",
+    "playful",
+    "mascot",
+    "spring",
+    "squash",
+    "consumer",
+    "creator",
+    "education"
+  ],
+  "category": "Playful",
+  "featured": true,
+  "poster": "/images/heroes/bouncy-logo-mascot.png",
+  "install": {
+    "package": "@crazygl/hero-bouncy-logo-mascot"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Hello,\nfriend.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A bouncy little mascot version of your logo. Drops in, squashes, leans toward your cursor \u2014 and brings confetti.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "media",
+            "label": "Media",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Built to delight.</h2><p>Your mark with a heartbeat \u2014 soft, bouncy, alive on the page.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Made of springs.</h2><p>Critically-damped spring physics power the drop, squash, and lean.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Hi!</h1><p>I'm your logo. Sort of.</p>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Logo",
+        "fields": [
+          {
+            "id": "logo",
+            "label": "Logo (SVG / PNG / GLB)",
+            "type": "media",
+            "default": "https://crazygl.com/samples/logo-shape1.png",
+            "description": "Transparent SVG, PNG, OR a 3D GLB/GLTF file. PNG/SVG silhouettes are extruded with extra Z-thickness for a chunky toy feel; GLB/GLTF uses your real 3D model directly."
+          },
+          {
+            "id": "useGlbMaterials",
+            "label": "Keep GLB Materials",
+            "type": "toggle",
+            "default": true,
+            "description": "When the logo is a GLB/GLTF, keep its authored PBR materials. Turn off to apply the glossy mascot color across the whole mesh."
+          },
+          {
+            "id": "logoColor",
+            "label": "Mascot Color",
+            "type": "color",
+            "default": "#ff6ba6",
+            "showWhen": {
+              "useGlbMaterials": false
+            },
+            "description": "Vibrant body color when GLB materials are off (and always for SVG/PNG silhouettes). Default is candy pink \u2014 saturated colors read most toy-like."
+          }
+        ]
+      },
+      {
+        "label": "Bounce & Physics",
+        "fields": [
+          {
+            "id": "bounceStrength",
+            "label": "Bounce Strength",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.05,
+            "description": "Amplitude of the spring oscillation. 1.0 is the photogenic default \u2014 at 2 the mascot bounces like a rubber ball, at 0.5 it's a gentle landing."
+          },
+          {
+            "id": "bounceSpeed",
+            "label": "Bounce Speed",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.5,
+            "max": 2.0,
+            "step": 0.05,
+            "description": "Spring frequency multiplier. 1.0 settles in ~1s with one confident squash and a small overshoot."
+          },
+          {
+            "id": "squashAmount",
+            "label": "Squash / Stretch",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.02,
+            "description": "How much the mascot squashes on landing. 0 = rigid (no squash); 0.6 = clearly squashy toy; 1.0 = extreme pancake."
+          },
+          {
+            "id": "cursorLean",
+            "label": "Cursor Lean",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.02,
+            "description": "How much the mascot leans/stretches toward the cursor. 0 = ignores pointer; 0.5 = subtle character lean; 1 = strong puppet-like follow."
+          },
+          {
+            "id": "pointerParallax",
+            "label": "Pointer Parallax",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Subtle camera drift toward the cursor. 0 = static camera; 0.4 = subtle perspective shift."
+          }
+        ]
+      },
+      {
+        "label": "Confetti",
+        "fields": [
+          {
+            "id": "confettiCount",
+            "label": "Confetti Count",
+            "type": "slider",
+            "default": 100,
+            "min": 30,
+            "max": 200,
+            "step": 1,
+            "description": "Number of confetti rectangles spawned when the mascot is clicked. 100 is the photogenic default."
+          },
+          {
+            "id": "confettiColor1",
+            "label": "Confetti Color 1",
+            "type": "color",
+            "default": "#ff6ba6",
+            "description": "First color in the multi-color confetti palette."
+          },
+          {
+            "id": "confettiColor2",
+            "label": "Confetti Color 2",
+            "type": "color",
+            "default": "#ffd166",
+            "description": "Second color in the palette."
+          },
+          {
+            "id": "confettiColor3",
+            "label": "Confetti Color 3",
+            "type": "color",
+            "default": "#5b8def",
+            "description": "Third color in the palette."
+          },
+          {
+            "id": "confettiColor4",
+            "label": "Confetti Color 4",
+            "type": "color",
+            "default": "#74e0a0",
+            "description": "Fourth color in the palette."
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "bgTop",
+            "label": "Background Top",
+            "type": "color",
+            "default": "#fdeef4",
+            "description": "Pastel top color of the soft gradient."
+          },
+          {
+            "id": "bgBottom",
+            "label": "Background Bottom",
+            "type": "color",
+            "default": "#f8d4e4",
+            "description": "Pastel bottom color of the soft gradient."
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent Background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the pastel gradient and let the surrounding page background show through."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
