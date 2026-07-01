@@ -1,7 +1,7 @@
 {
 	"name": "@crazygl/hero-bouncy-logo-mascot",
-	"version": "0.1.0",
-	"description": "Bouncy Logo Mascot — the uploaded logo becomes a soft mascot-like 3D toy that drops in with critically-damped spring physics, squashes and stretches, and leans toward the cursor. Glossy clearcoat material + confetti particles.",
+	"version": "0.1.1",
+	"description": "Bouncy Logo Mascot — The uploaded logo becomes a soft mascot-like 3D toy that drops in with snappy spring physics, reacts to the cursor like a squashy character, and pops into a colorful confetti burst when clicked —… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
 	"type": "module",
 	"main": "./dist/index.js",
 	"module": "./dist/index.js",
@@ -21,7 +21,7 @@
 		"LICENSE"
 	],
 	"dependencies": {
-		"@crazygl/core": "^0.1.0",
+		"@crazygl/core": "^0.1.1",
 		"three": "^0.160.0"
 	},
 	"peerDependencies": {
@@ -37,5 +37,33 @@
 	},
 	"publishConfig": {
 		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"logo",
+		"playful",
+		"mascot",
+		"spring",
+		"squash",
+		"consumer",
+		"creator",
+		"education",
+		"bouncy-logo-mascot",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-bouncy-logo-mascot/issues"
 	}
 }
